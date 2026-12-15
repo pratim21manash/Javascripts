@@ -78,31 +78,46 @@
 
 
 //Single traversel-optimal standard approach
-function findMinMax(numbers){
+// function findMinMax(numbers){
+//     if(numbers.length === 0){
+//         return null
+//     }
+
+//     let largest = numbers[0]
+//     let smallest = numbers[0]
+
+//     for(let i=1; i<numbers.length; i++){
+//         const current = numbers[i]
+
+//         if(current>largest){
+//             largest = current
+//         }
+
+//         if(current<smallest){
+//             smallest=current
+//         }
+//     }
+
+//     return {
+//         largest,
+//         smallest
+//     }
+// }
+
+// const numbers = [23, 34, 65, 78, 90];
+// console.log(findMinMax(numbers))
+
+
+
+//using reduce
+function findminmax(numbers){
     if(numbers.length === 0){
         return null
     }
 
-    let largest = numbers[0]
-    let smallest = numbers[0]
-
-    for(let i=1; i<numbers.length; i++){
-        const current = numbers[i]
-
-        if(current>largest){
-            largest = current
+    return numbers.reduce((result, current)=>{
+        if(current > result.largest){
+            result.largest = current
         }
-
-        if(current<smallest){
-            smallest=current
-        }
-    }
-
-    return {
-        largest,
-        smallest
-    }
+    })
 }
-
-const numbers = [23, 34, 65, 78, 90];
-console.log(findMinMax(numbers))
