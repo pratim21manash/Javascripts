@@ -105,3 +105,32 @@
 // }
 
 // console.log(findsecondLargest([10, 40, 25, 80, 80, 65, 30]))
+
+
+
+//Approach - 4 -> Optimal single pass solution
+function findsecondLargest(numbers){
+    if(numbers.length < 2){
+        return null
+    }
+
+    let largest = -Infinity;
+    let secondLargest = -Infinity;
+
+    for(const current of numbers){
+        if(current > largest){
+            secondLargest = largest
+            largest = current
+        } else if(
+            current < largest &&
+            current > secondLargest
+        ){
+            secondLargest = current
+        }
+    }
+
+    return secondLargest === -Infinity ? null : secondLargest
+}
+
+const numbers = [10, 40, 25, 80, 80, 65, 30];
+console.log(findsecondLargest(numbers));
